@@ -21,7 +21,7 @@ fun NavBackStackEntry?.getCurrentScreen(): GithubStoreGraph? {
     return when {
         route.contains("HomeScreen") -> GithubStoreGraph.HomeScreen
         route.contains("SearchScreen") -> toRoute<GithubStoreGraph.SearchScreen>()
-        route.contains("AuthenticationScreen") -> GithubStoreGraph.AuthenticationScreen
+        route.contains("AuthenticationScreen") -> toRoute<GithubStoreGraph.AuthenticationScreen>()
         route.contains("DetailsScreen") -> toRoute<GithubStoreGraph.DetailsScreen>()
         route.contains("DeveloperProfileScreen") -> toRoute<GithubStoreGraph.DeveloperProfileScreen>()
         route.contains("ProfileScreen") -> GithubStoreGraph.ProfileScreen

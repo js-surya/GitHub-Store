@@ -57,14 +57,14 @@ import zed.rainxch.core.presentation.vocabulary.Squiggle
 
 @Composable
 fun OnboardingRoot(
-    onNavigateToSignIn: () -> Unit,
+    onNavigateToSignIn: (Boolean) -> Unit,
     onNavigateToHome: () -> Unit,
     viewModel: OnboardingViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
-            OnboardingEvent.NavigateToSignIn -> onNavigateToSignIn()
+            is OnboardingEvent.NavigateToSignIn -> onNavigateToSignIn(event.returnToOnboarding)
             OnboardingEvent.NavigateToHome -> onNavigateToHome()
         }
     }

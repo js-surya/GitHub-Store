@@ -85,7 +85,7 @@ fun App(deepLinkUri: String? = null) {
                         AuthDeepLinkEvent.Handoff(destination.handoffId, destination.state),
                     )
                     if (currentScreen !is GithubStoreGraph.AuthenticationScreen) {
-                        navController.navigate(GithubStoreGraph.AuthenticationScreen) {
+                        navController.navigate(GithubStoreGraph.AuthenticationScreen()) {
                             launchSingleTop = true
                         }
                     }
@@ -96,7 +96,7 @@ fun App(deepLinkUri: String? = null) {
                         AuthDeepLinkEvent.Error(destination.reason, destination.state),
                     )
                     if (currentScreen !is GithubStoreGraph.AuthenticationScreen) {
-                        navController.navigate(GithubStoreGraph.AuthenticationScreen) {
+                        navController.navigate(GithubStoreGraph.AuthenticationScreen()) {
                             launchSingleTop = true
                         }
                     }
@@ -167,7 +167,7 @@ fun App(deepLinkUri: String? = null) {
                 onSignIn = {
                     viewModel.onAction(MainAction.DismissRateLimitDialog)
 
-                    navController.navigate(GithubStoreGraph.AuthenticationScreen)
+                    navController.navigate(GithubStoreGraph.AuthenticationScreen())
                 },
             )
         }
@@ -179,7 +179,7 @@ fun App(deepLinkUri: String? = null) {
                 },
                 onSignIn = {
                     viewModel.onAction(MainAction.DismissSessionExpiredDialog)
-                    navController.navigate(GithubStoreGraph.AuthenticationScreen)
+                    navController.navigate(GithubStoreGraph.AuthenticationScreen())
                 },
             )
         }

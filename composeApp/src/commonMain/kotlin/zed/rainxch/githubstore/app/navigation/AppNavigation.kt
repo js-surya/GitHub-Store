@@ -570,12 +570,17 @@ fun AppNavigation(
                             )
                         }
 
-                        composable<GithubStoreGraph.AuthenticationScreen> {
+                        composable<GithubStoreGraph.AuthenticationScreen> { backStackEntry ->
+                            val args = backStackEntry.toRoute<GithubStoreGraph.AuthenticationScreen>()
                             AuthenticationRoot(
                                 onNavigateToHome = {
-                                    navController.navigate(GithubStoreGraph.HomeScreen) {
-                                        popUpTo(0) {
-                                            inclusive = true
+                                    if (args.returnToOnboarding) {
+                                        navController.navigateUp()
+                                    } else {
+                                        navController.navigate(GithubStoreGraph.HomeScreen) {
+                                            popUpTo(0) {
+                                                inclusive = true
+                                            }
                                         }
                                     }
                                 },
@@ -584,8 +589,12 @@ fun AppNavigation(
 
                         composable<GithubStoreGraph.OnboardingScreen> {
                             zed.rainxch.githubstore.app.onboarding.OnboardingRoot(
-                                onNavigateToSignIn = {
-                                    navController.navigate(GithubStoreGraph.AuthenticationScreen)
+                                onNavigateToSignIn = { returnToOnboarding ->
+                                    navController.navigate(
+                                        GithubStoreGraph.AuthenticationScreen(
+                                            returnToOnboarding = returnToOnboarding,
+                                        ),
+                                    )
                                 },
                                 onNavigateToHome = {
                                     navController.navigate(GithubStoreGraph.HomeScreen) {
@@ -627,7 +636,7 @@ fun AppNavigation(
                                 },
                                 onNavigateToAuthentication = {
                                     navController.navigate(
-                                        GithubStoreGraph.AuthenticationScreen,
+                                        GithubStoreGraph.AuthenticationScreen(),
                                     )
                                 },
                                 onNavigateToDeveloperProfile = { username ->
@@ -661,7 +670,7 @@ fun AppNavigation(
                                     navController.navigateUp()
                                 },
                                 onNavigateToAuthentication = {
-                                    navController.navigate(GithubStoreGraph.AuthenticationScreen)
+                                    navController.navigate(GithubStoreGraph.AuthenticationScreen())
                                 },
                                 onNavigateToStarredRepos = {
                                     navController.navigate(GithubStoreGraph.StarredReposScreen)

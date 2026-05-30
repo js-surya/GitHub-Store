@@ -59,8 +59,16 @@ class OnboardingViewModel(
             }
 
             OnboardingAction.OnSignInClick -> {
+                if (_state.value.currentStep != OnboardingStep.SIGN_IN) return
+                val returnToOnboarding = !_state.value.isLast
+                if (returnToOnboarding) {
+                    advance()
+                }
                 viewModelScope.launch {
-                    _events.send(OnboardingEvent.NavigateToSignIn)
+                    if (!returnToOnboarding) {
+                        tweaksRepository.setOnboardingComplete(true)
+                    }
+                    _events.send(OnboardingEvent.NavigateToSignIn(returnToOnboarding))
                 }
             }
 

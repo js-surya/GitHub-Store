@@ -13,7 +13,9 @@ sealed interface GithubStoreGraph {
     ) : GithubStoreGraph
 
     @Serializable
-    data object AuthenticationScreen : GithubStoreGraph
+    data class AuthenticationScreen(
+        val returnToOnboarding: Boolean = false,
+    ) : GithubStoreGraph
 
     @Serializable
     data class DetailsScreen(
